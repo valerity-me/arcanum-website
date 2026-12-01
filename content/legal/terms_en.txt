@@ -1,6 +1,6 @@
 TERMS OF USE
 
-Effective date: October 21, 2026
+Effective date: December 1, 2026
 
 Welcome to Arcanum. By using the Arcanum application (listed in the app stores as Arcanum Garden; the "App"), developed by VO Digital, a sole proprietorship registered in the Republic of Kazakhstan ("we," "us"), you agree to these Terms.
 
@@ -14,7 +14,7 @@ Day entries, life-area ratings, and other data you enter are stored on your devi
 
 3. Age restrictions
 
-The App is intended for users aged 16 and older. If you are under 16, please use the App only with the consent of a parent or legal guardian.
+The App is intended only for users aged 18 and older. If you are under 18, do not use the App.
 
 4. Subscriptions and payment
 

@@ -1,6 +1,6 @@
 PRIVACY POLICY
 
-Effective date: November 30, 2026
+Effective date: December 1, 2026
 
 VO Digital ("we," "us," or "our"), a sole proprietorship registered in the Republic of Kazakhstan, develops the Arcanum mobile application (listed in the app stores as Arcanum Garden; the "App"). This Privacy Policy explains what data the App processes, how we use it, who we share it with, and the rights you have. We are the data controller for the processing described here. If you have any questions, contact us at support@arcanum.garden.
 
@@ -18,7 +18,7 @@ AI features work only with your permission. Everything described in sections 2-4
 
 When you request a full interpretation of a spread, the following is sent to our server: the spread's theme, the list of drawn cards (which cards, in which positions, upright or reversed), your app language, an anonymous device identifier (see section 6), and — if you provided them — your relationship status and any free-text question you typed for the spread. Please note that a free-text question is written by you and may contain personal information if you choose to include it; only send what you are comfortable sharing.
 
-Our server uses this data to generate the interpretation text through a third-party AI provider (see section 8) and returns it to you. We do NOT send your name, birth date, time, or place for this feature.
+Our server uses this data to generate the interpretation text through a third-party AI provider (see section 8) and returns it to you. To take your past spreads into account, the server also shares a short summary of them with the AI provider (see section 5). Texts about your daily cards are prepared in a similar way: the cards you drew and how many times they came up are shared. The App asks for separate permission for cards (see section 8). We do NOT send your name, birth date, time, or place for this feature.
 
 3. Data sent to our server for Discoveries and entry tagging
 
@@ -65,11 +65,17 @@ If you purchase a subscription, payment is processed by the App Store (Apple Inc
 We share the limited data described above with the following providers, only to run the App:
 - Apple Inc. and Google LLC — app distribution and payment processing;
 - RevenueCat, Inc. — subscription management (privacy policy: revenuecat.com/privacy);
-- Google LLC (Gemini API) — generation of interpretation, discovery, and book texts, and of the signal marks for your entries, from the data in sections 2-4 (privacy policy: policies.google.com/privacy; API terms: ai.google.dev/gemini-api/terms). Data sent to the Gemini API on a paid tier is not used to train Google's models;
-- PostHog, Inc. — product usage analytics (which screens and features are used, e.g. viewing the subscription offer), processed via PostHog Cloud (EU) (privacy policy: posthog.com/privacy). This data is linked only to the anonymous device identifier from section 6; we do not collect your IP address for this purpose. The content of your day entries, test answers, and Wheel of Life ratings is not sent to analytics;
+- Google LLC (Gemini API) — generation of interpretation, discovery, and book texts, and of the signal marks for your entries, from the data in sections 2-4 (privacy policy: policies.google.com/privacy; API terms: ai.google.dev/gemini-api/terms). We use the paid tier of the Gemini API. Under Google's terms, prompts and responses on this tier are not used to improve Google's products, which includes training its models. Google keeps them for a limited time (55 days, according to Google) to detect violations of its usage rules, and where required by law;
+- PostHog, Inc. — optional analytics, only if you allow it. It is processed via PostHog Cloud (EU) (privacy policy: posthog.com/privacy). It includes your steps in the first launch and the test (the step and question number, but not your answer), whether your first entry had text (but not the text itself), when the subscription offer is shown, the plan you choose, the result and any error code of a purchase, events around your first chapter, app launches, and technical data (for example, device model, system and app version, language, and time zone). This data is linked only to a random ID created by PostHog. It is not linked to the device identifier from section 6, and we do not collect your IP address for this purpose. Your day entries, book, test answers and result, and Wheel of Life ratings are not sent to analytics;
 - our server hosting provider, located in the Netherlands, where the data in sections 2-6 is processed and stored.
 
-Permission to share data with AI. Before any data is sent for AI features for the first time, the App shows a separate screen that explains what AI is used for, what data is shared, and that Google receives it. Data is shared only if you tap "Allow". If you decline, the diary, the test, the wheel of life, and the cards still work, but the book, discoveries, AI analyses and readings, and the metrics based on the text of your entries are not available. Texts you have already received stay in the App. You can withdraw your permission at any time in Settings > AI > "AI features". After that, no new data is sent for these features. A request that has already been sent cannot be recalled. Withdrawing your permission does not delete texts already stored on our server, but you can delete them as described in section 10. If the recipient or the types of data change, the App will ask for your permission again.
+Permission to share data with AI. Before any data is sent for AI features for the first time, the App shows a separate screen that explains what AI is used for, what data is shared, and that Google receives it. There are two permissions, and they do not depend on each other: one for your diary and book (sections 3 and 4) and one for cards (section 2). The App asks for the cards permission when you request a reading or turn this feature on yourself in Settings. Data is shared only if you tap "Allow".
+
+If you decline, the diary, the test, the wheel of life, and the cards with their meanings still work. Without the first permission, new book texts, discoveries, the archetype analysis, and the metrics based on the text of your entries are not available. Without the second, AI card readings are not available. Texts you have already received stay in the App.
+
+You can withdraw either permission at any time in Settings > "AI and analytics". After that, no new data is sent for those features. A request that has already been sent cannot be recalled. Withdrawing your permission does not delete texts already stored on our server, but you can delete them as described in section 10. If the recipient or the types of data change, the App will ask for your permission again.
+
+Permission for analytics. PostHog analytics is optional and has its own screen. Until you allow it, PostHog does not start in the App and no data is sent to it. No feature of the App, and no subscription, depends on this permission. You can withdraw it in the same place: Settings > "AI and analytics".
 
 We do not sell your data and do not share it with anyone for their own marketing.
 
@@ -79,9 +85,11 @@ Our server is located in the Netherlands. Some of the providers listed in sectio
 
 10. Your rights, and how to delete your data
 
-Regardless of where you live, you can delete all of your data directly in the App: open Settings > Data & account > "Delete account & data." This permanently removes your local data on the device (including your day entries, test result, and Wheel of Life ratings) AND your server-side reading history, discoveries, archetype analysis, book pages, and profile. You can also uninstall the App to remove local data, and contact us by email for any request.
+Regardless of where you live, you can delete all of your data directly in the App: open Settings > Data & account > "Delete account & data." This permanently removes your local data on the device (including your day entries, test result, and Wheel of Life ratings) AND your server-side reading history, discoveries, archetype analysis, book pages, and profile. If you allowed analytics, it stops and the random PostHog ID is reset. You can also uninstall the App to remove local data, and contact us by email for any request.
 
-Depending on where you live, you may also have the right to: access the data we hold about you; correct it; restrict or object to its processing; receive a copy (portability); and withdraw consent. You can withdraw your permission for AI features yourself in Settings (see section 8). To exercise any of these rights, contact us at support@arcanum.garden. If you are in the European Economic Area or the United Kingdom, you also have the right to lodge a complaint with your local data protection authority.
+Deleting your data in the App does not affect what our providers keep. Prompts and responses that Google keeps temporarily to detect violations are deleted on Google's schedule (see section 8), and we cannot delete them separately. Analytics events already collected in PostHog are linked only to a random ID, so we cannot tell which of them are yours.
+
+Depending on where you live, you may also have the right to: access the data we hold about you; correct it; restrict or object to its processing; receive a copy (portability); and withdraw consent. You can withdraw your permissions for AI features and analytics yourself in Settings (see section 8). To exercise any of these rights, contact us at support@arcanum.garden. If you are in the European Economic Area or the United Kingdom, you also have the right to lodge a complaint with your local data protection authority.
 
 11. California residents (CCPA/CPRA)
 
@@ -101,7 +109,7 @@ The App may send local reminders (e.g., about your daily card, the end of your f
 
 15. Children
 
-The App is not intended for individuals under 16 and does not knowingly collect data from children. If you believe a child has provided us data, contact us and we will delete it.
+The App is not intended for individuals under 18 and does not knowingly collect data from children. If you believe a child has provided us data, contact us and we will delete it.
 
 16. Changes to this Policy
 
