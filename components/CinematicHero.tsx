@@ -6,10 +6,12 @@ import GooglePlayBadge from "./GooglePlayBadge";
 
 // Hero film: an evening with the diary (loop, 7 s, no sound), in a wide cut
 // for desktop and a vertical cut for phones. Only one of them is loaded.
-// The earlier still, public/hero-diary.webp, is kept but no longer used.
+// The vertical cut is a light 1080p encode (about 1.4 MB, for mobile data); the
+// full-size original, public/video/hero-v.mp4, is kept but no longer used. The
+// earlier still, public/hero-diary.webp, is kept but no longer used either.
 const HERO = {
   wide: { src: "/video/hero-h.mp4", poster: "/video/hero-h-poster.webp" },
-  vertical: { src: "/video/hero-v.mp4", poster: "/video/hero-v-poster.webp" },
+  vertical: { src: "/video/hero-v-1080.mp4", poster: "/video/hero-v-poster.webp" },
 } as const;
 type Film = keyof typeof HERO;
 
