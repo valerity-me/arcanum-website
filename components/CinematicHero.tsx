@@ -1,14 +1,45 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import AppStoreBadge from "./AppStoreBadge";
 import GooglePlayBadge from "./GooglePlayBadge";
 
-// Hero art: a scene of writing in a journal by candlelight, subject on the
-// right, calm dark space on the left for the text.
-const HERO_ART = "/hero-diary.webp";
+// Hero film: an evening with the diary (loop, 7 s, no sound), in a wide cut
+// for desktop and a vertical cut for phones. Only one of them is loaded.
+// The earlier still, public/hero-diary.webp, is kept but no longer used.
+const HERO = {
+  wide: { src: "/video/hero-h.mp4", poster: "/video/hero-h-poster.webp" },
+  vertical: { src: "/video/hero-v.mp4", poster: "/video/hero-v-poster.webp" },
+} as const;
+type Film = keyof typeof HERO;
 
 export default function CinematicHero() {
+  // Which cut to load is decided in the browser (the page is static), by the
+  // same breakpoint the layout uses. Until then the poster stands in.
+  const [film, setFilm] = useState<Film | null>(null);
+  const [playing, setPlaying] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 639px)");
+    const pick = () => {
+      setPlaying(false);
+      setFilm(mq.matches ? "vertical" : "wide");
+    };
+    pick();
+    mq.addEventListener("change", pick);
+    return () => mq.removeEventListener("change", pick);
+  }, []);
+  // React sets "muted" after inserting the element, which some browsers take
+  // as a video with sound and refuse to autoplay: start it by hand.
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.muted = true;
+    v.play().catch(() => {
+      /* the poster stays */
+    });
+  }, [film]);
+
   // Robust mobile viewport height: CSS vh/svh/dvh units are inconsistent
   // across Safari versions (some don't account for the floating toolbar, some
   // leave a dead gap above its own chrome). window.innerHeight always matches
@@ -40,17 +71,39 @@ export default function CinematicHero() {
         aria-hidden
       />
 
-      {/* Hero scene. Mobile: a frame above the text, cropped to the figure
-          and the journal. Desktop: full bleed, the figure stays on the right.
-          Edges melt into the black page via a mask (fine on an <img>, unlike
-          on <video>). */}
-      <div className="pointer-events-none absolute inset-x-0 top-12 z-0 h-[46%] sm:inset-0 sm:h-full">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={HERO_ART}
-          alt=""
-          className="hero-art-fade h-full w-full object-cover object-[76%_40%] sm:object-[72%_50%]"
-        />
+      {/* Hero scene: a looping film of an evening with the diary. Mobile: the
+          vertical cut in a frame above the text. Desktop: the wide cut, full
+          bleed, the figure on the right. The poster (its first frame) shows at
+          once and the film fades in over it once it plays. Edges melt into the
+          black page through gradients: a CSS mask on <video> fails in Safari. */}
+      <div className="pointer-events-none absolute inset-x-0 top-10 z-0 h-[56%] sm:inset-0 sm:h-full">
+        <picture>
+          <source media="(max-width: 639px)" srcSet={HERO.vertical.poster} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={HERO.wide.poster}
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover object-[50%_62%] sm:object-[72%_50%]"
+          />
+        </picture>
+        {film && (
+          <video
+            ref={videoRef}
+            key={film}
+            src={HERO[film].src}
+            poster={HERO[film].poster}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            disablePictureInPicture
+            onPlaying={() => setPlaying(true)}
+            className={`absolute inset-0 h-full w-full object-cover object-[50%_62%] transition-opacity duration-700 sm:object-[72%_50%] ${playing ? "opacity-100" : "opacity-0"}`}
+          />
+        )}
+        <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black to-transparent sm:h-24 sm:from-black/50" />
+        <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black to-transparent sm:h-1/4" />
       </div>
 
       {/* Desktop: a soft shade on the left keeps the text readable when a
